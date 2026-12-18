@@ -315,15 +315,15 @@ def AppendDirectives(
     d = Directives()
     if filename:
         d = yaml_load_typed(
-            schema=Directives,
             filename=filename,
             child_name=scenario_name,
+            defaults=d,
         )
     if data:
         d = yaml_load_typed(
-            schema=Directives,
             data=data,
             child_name=scenario_name,
+            defaults=d,
         )
     scenario.directives.extend(d.directives)
     return scenario
