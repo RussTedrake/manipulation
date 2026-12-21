@@ -284,6 +284,10 @@ jobs:
           sudo -H -u runner python3 -c 'from importlib.metadata import version; print("\n".join(f"{p}=={version(p)}" for p in ("torch", "torchvision")))' > /tmp/ci-torch-constraints.txt
           sudo -H -u runner python3 -m pip install --user --break-system-packages \
             --constraint /tmp/ci-torch-constraints.txt "${WHEEL_PATH}[all]" pytest pytest-timeout 'pytest-xdist>=3.6,<4'
+          # Notebook-only packages kept out of the wheel's extras; install them
+          # here so rl/black_box.ipynb and trajectories/cspace.ipynb run fully.
+          sudo -H -u runner python3 -m pip install --user --break-system-packages \
+            --constraint /tmp/ci-torch-constraints.txt nevergrad pymcubes
           sudo -H -u runner python3 -c 'import torch, torchvision; print(torch.__version__, torchvision.__version__); assert "+cpu" in torch.__version__ and "+cpu" in torchvision.__version__; assert torch.version.cuda is None'
           rm -rf /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin /var/lib/apt/lists/* /var/log/apt/*
         shell: bash
