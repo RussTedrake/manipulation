@@ -58,6 +58,11 @@ concurrency:
   # Label-triggered runs must not cancel the regular pull-request checks.
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
+# Label-triggered runs execute fork code; keep the GITHUB_TOKEN read-only.
+permissions:
+  contents: read
+
 jobs:
   check-approval:
     name: Check PR approval status
@@ -133,6 +138,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          # Fork code runs only after a maintainer adds the approved-for-ci label.
+          allow-unsafe-pr-checkout: true
           sparse-checkout: |
             *
             !.github
@@ -153,6 +160,8 @@ jobs:
             exit 0
           fi
           git clone https://x-access-token:${SOLUTIONS_TOKEN}@github.com/RobotLocomotion/manipulation-solutions.git solutions
+          # Drop the token from solutions/.git/config before any PR code runs.
+          git -C solutions remote set-url origin https://github.com/RobotLocomotion/manipulation-solutions.git
           cd solutions && git checkout $(cat ../solutions_sha.txt) && cd ..
         shell: bash
 
@@ -242,6 +251,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          # Fork code runs only after a maintainer adds the approved-for-ci label.
+          allow-unsafe-pr-checkout: true
           sparse-checkout: |
             *
             !.github
@@ -262,6 +273,8 @@ jobs:
             exit 0
           fi
           git clone https://x-access-token:${SOLUTIONS_TOKEN}@github.com/RobotLocomotion/manipulation-solutions.git solutions
+          # Drop the token from solutions/.git/config before any PR code runs.
+          git -C solutions remote set-url origin https://github.com/RobotLocomotion/manipulation-solutions.git
           cd solutions && git checkout $(cat ../solutions_sha.txt) && cd ..
         shell: bash
 
@@ -347,6 +360,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          # Fork code runs only after a maintainer adds the approved-for-ci label.
+          allow-unsafe-pr-checkout: true
           sparse-checkout: |
             *
             !.github
@@ -380,6 +395,8 @@ jobs:
             exit 0
           fi
           git clone https://x-access-token:${SOLUTIONS_TOKEN}@github.com/RobotLocomotion/manipulation-solutions.git solutions
+          # Drop the token from solutions/.git/config before any PR code runs.
+          git -C solutions remote set-url origin https://github.com/RobotLocomotion/manipulation-solutions.git
           cd solutions && git checkout $(cat ../solutions_sha.txt) && cd ..
         shell: zsh -efuo pipefail {0}
 
@@ -440,6 +457,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          # Fork code runs only after a maintainer adds the approved-for-ci label.
+          allow-unsafe-pr-checkout: true
           sparse-checkout: |
             *
             !.github
