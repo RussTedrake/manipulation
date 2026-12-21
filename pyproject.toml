@@ -63,7 +63,6 @@ nbconvert = [
   {platform="linux", version=">=7.17.1,<8", optional=true},
 ] # Updated for compatibility with patched Mistune.
 nbformat = { version=">=5.0.0", optional=true }
-nevergrad = { version=">=0.4.3", optional=true } # TODO: avoid expensive bayesian optimization dep
 numpy = "^2.0.0"
 psutil = { version=">=5.9.*", optional=true }
 pycollada = { version=">=0.8", optional=true }
@@ -126,7 +125,6 @@ all = [
   "gymnasium",
   "ipywidgets",
   "idna",
-  "nevergrad",
   "psutil",
   "pycollada",
   "pyzmq",
