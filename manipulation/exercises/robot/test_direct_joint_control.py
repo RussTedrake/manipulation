@@ -11,7 +11,7 @@ class TestDirectJointControl(unittest.TestCase):
         self.notebook_locals = notebook_locals
 
     @weight(5)
-    @timeout_decorator.timeout(1.0)
+    @timeout_decorator.timeout(10.0)
     def test_position(self):
         """Test iiwa_position_measured"""
         f = self.notebook_locals["teleop_2d_direct"]

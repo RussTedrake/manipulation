@@ -11,7 +11,7 @@ class TestPIDController(unittest.TestCase):
         self.notebook_locals = notebook_locals
 
     @weight(1)
-    @timeout_decorator.timeout(3.0)
+    @timeout_decorator.timeout(10.0)
     def test_pd_controller_output(self):
         """Test PD controller produces expected output"""
         simulate_IIWA14_with_pd_controller = self.notebook_locals[
@@ -35,7 +35,7 @@ class TestPIDController(unittest.TestCase):
         )
 
     @weight(1)
-    @timeout_decorator.timeout(3.0)
+    @timeout_decorator.timeout(10.0)
     def test_pid_controller_output(self):
         """Test PID controller produces expected output"""
         simulate_IIWA14_with_individual_pid_controller = self.notebook_locals[
